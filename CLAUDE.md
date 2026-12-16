@@ -90,12 +90,13 @@ Claude가 설계하고 아주 작은 단계로 구현한다. 사용자는 단계
 Assets/
   01. Scenes/ 02. Scripts/ ...     게임 쪽 (번호 폴더)
   02. Scripts/FiveMinuteHero.Game.asmdef
+  08. Tests/EditMode/              EditMode 테스트 (FiveMinuteHero.Tests.EditMode.asmdef)
   ThirdParty/                      구매·무료 에셋 (git에서 원본 제외, .meta만 커밋)
 Packages/com.jonghyun.core/        공통 모듈 임베디드 패키지
   package.json
   Runtime/<Module>/Jonghyun.Core.<Module>.asmdef
 ```
-- 현재 asmdef: `Jonghyun.Core.Perf`(참조 없음), `FiveMinuteHero.Game`(→ Core.Perf, Unity.InputSystem, UnityEngine.UI, Unity.TextMeshPro), `FiveMinuteHero.Editor`(Editor 플랫폼 전용, 참조 없음, 에디터 도구용).
+- 현재 asmdef: `Jonghyun.Core.Perf`(참조 없음), `FiveMinuteHero.Game`(→ Core.Perf, Unity.InputSystem, UnityEngine.UI, Unity.TextMeshPro), `FiveMinuteHero.Editor`(Editor 플랫폼 전용, 참조 없음, 에디터 도구용), `FiveMinuteHero.Tests.EditMode`(Editor 플랫폼 전용, → Game·TestRunner·NUnit, `08. Tests/EditMode/`, EditMode 테스트용).
 - 모듈(Core.Save, Core.Ads, Core.Analytics, Core.Assets, Core.Pool)은 **실제로 쓸 때** 하나씩 추가한다. 미리 만들지 않는다.
 - 네임스페이스: 게임은 `FiveMinuteHero.<영역>`, 모듈은 `Jonghyun.Core.<Module>`.
 
