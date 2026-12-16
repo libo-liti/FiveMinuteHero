@@ -35,3 +35,4 @@ MonoBehaviour:
     _maxAlive: 10
     _enemies:
     - {fileID: 8965328681123295679, guid: 0603c1ad33297eb4697e706ae5875344, type: 3}
+  _propTable: {fileID: 11400000, guid: ae8467b9b5ffab649addb404a3987efb, type: 2}

@@ -44,3 +44,4 @@ MonoBehaviour:
     _enemies:
     - {fileID: 8965328681123295679, guid: 0603c1ad33297eb4697e706ae5875344, type: 3}
     - {fileID: 4851615242222164486, guid: 83192e0228362fd4197b4f84670ed39b, type: 3}
+  _propTable: {fileID: 11400000, guid: ae8467b9b5ffab649addb404a3987efb, type: 2}
