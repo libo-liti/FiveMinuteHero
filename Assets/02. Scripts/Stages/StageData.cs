@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using FiveMinuteHero.World;
 using UnityEngine;
 
 namespace FiveMinuteHero.Stages
@@ -11,8 +12,11 @@ namespace FiveMinuteHero.Stages
         [SerializeField, Min(1f)] private float _durationSeconds = 300f; // 이 시간을 버티면 클리어(초)
         // 시작 시각 오름차순으로 적는다. 첫 웨이브는 0초여야 판 시작부터 적이 나온다(StageRunner가 시작할 때 검사한다).
         [SerializeField] private WaveData[] _waves;
+        // 이 스테이지 맵에 깔 장식 표. 칸 크기와 확률을 함께 든다(PropPlacer가 읽는다).
+        [SerializeField] private PlacementTable _propTable;
 
         public float DurationSeconds => _durationSeconds;
         public IReadOnlyList<WaveData> Waves => _waves;
+        public PlacementTable PropTable => _propTable;
     }
 }

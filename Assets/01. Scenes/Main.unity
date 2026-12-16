@@ -2956,6 +2956,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 916490681}
   m_CullTransparentMesh: 1
+--- !u!1 &947122464
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 947122466}
+  - component: {fileID: 947122465}
+  m_Layer: 0
+  m_Name: PropPlacer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &947122465
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 947122464}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b72a60947996d1243a9f1c1fe5f7badf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FiveMinuteHero.Game::FiveMinuteHero.World.PropPlacer
+  _camera: {fileID: 2065364790938658436}
+  _stageData: {fileID: 11400000, guid: 2d47b131c7d2efb438c1c401a0f159d6, type: 2}
+--- !u!4 &947122466
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 947122464}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &966639330
 GameObject:
   m_ObjectHideFlags: 0
@@ -3136,6 +3182,7 @@ MonoBehaviour:
   _enemySpawner: {fileID: 2065364790938658433}
   _itemCollector: {fileID: 2065364790938658434}
   _gemDropper: {fileID: 2065364790938658435}
+  _propPlacer: {fileID: 947122465}
 --- !u!4 &1094343592
 Transform:
   m_ObjectHideFlags: 0
@@ -5630,6 +5677,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67b1334eb32cbcc42935e371e83454b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: FiveMinuteHero.Game::FiveMinuteHero.Pickups.GemDropper
+--- !u!20 &2065364790938658436 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 7768456848447958239, guid: e2747d6ab5716ad489b2177133c6ad81, type: 3}
+  m_PrefabInstance: {fileID: 2065364790938658432}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -5642,4 +5694,5 @@ SceneRoots:
   - {fileID: 1307840991}
   - {fileID: 1430690575}
   - {fileID: 1330399713}
+  - {fileID: 947122466}
   - {fileID: 506597746}
