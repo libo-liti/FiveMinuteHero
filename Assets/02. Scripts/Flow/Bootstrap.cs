@@ -4,6 +4,7 @@ using FiveMinuteHero.Pickups;
 using FiveMinuteHero.Player;
 using FiveMinuteHero.Upgrades;
 using FiveMinuteHero.Weapons;
+using FiveMinuteHero.World;
 using UnityEngine;
 
 namespace FiveMinuteHero.Flow
@@ -34,6 +35,7 @@ namespace FiveMinuteHero.Flow
         [SerializeField] private EnemySpawner _enemySpawner;   // StageRunner에 웨이브 대상으로 넘긴다. Benchmark는 비워 둔다(유지 모드는 BenchmarkRunner가 직접 다룬다)
         [SerializeField] private PlayerItemCollector _itemCollector; // 플레이어 프리팹에 있어 두 씬 모두 연결한다
         [SerializeField] private GemDropper _gemDropper;             // 자석 아이템의 대상. IGemAttractor로만 넘긴다
+        [SerializeField] private PropPlacer _propPlacer;             // Main에만 있다. Benchmark는 비워 둔다(장식이 측정 조건을 바꾸지 않게)
 
         private void Awake()
         {
@@ -71,6 +73,15 @@ namespace FiveMinuteHero.Flow
             // Benchmark에는 아이템을 떨어뜨리는 쪽(ItemDropper)이 없어서 이 창구가 실제로 불리지 않는다.
             ItemContext itemContext = new ItemContext(_playerHealth, _gemDropper);
             _itemCollector.Init(itemContext, _gameSession);
+
+            // 판 시드. 매판 다른 맵이 되도록 기기가 켜진 뒤 지난 밀리초를 쓴다. 전역 난수(UnityEngine.Random)를 쓰지 않아 무기 등의 난수 순서에 영향이 없다.
+            // 같은 맵을 다시 보려면(버그 재현 등) 이 로그의 값을 SetSeed에 넣으면 된다.
+            if (_propPlacer != null)
+            {
+                int mapSeed = System.Environment.TickCount;
+                Debug.Log($"Bootstrap: 맵 시드 {mapSeed}", this);
+                _propPlacer.SetSeed(mapSeed);
+            }
         }
     }
 }
